@@ -56,15 +56,6 @@ export const education = [
 
 export const projects = [
   {
-    title: "π Typewriter",
-    tech: ["HTML5 Canvas", "JavaScript", "pi.delivery API"],
-    description:
-      "LinkedIn cover photo generator that types live digits of π onto a pixel-exact 1584×396 canvas, downloadable as PNG.",
-    highlight:
-      "Loved the constraint of one self-contained HTML file — no build step, no framework, just a typewriter loop.",
-    link: "https://nayafyt.com/projects/typewriter/",
-  },
-  {
     title: "Physics-guided Neural Network Pipeline",
     tech: ["Python", "PyTorch", "Physics-informed ML"],
     description:
@@ -99,6 +90,15 @@ export const projects = [
     highlight:
       "My first .NET and Angular project - connected all the dots from database schema to UI.",
     link: "https://github.com/nayafyt/Technico_BackEnd",
+  },
+    {
+    title: "π Typewriter",
+    tech: ["HTML5 Canvas", "JavaScript", "pi.delivery API"],
+    description:
+      "LinkedIn cover photo generator that types live digits of π onto a pixel-exact 1584×396 canvas, downloadable as PNG.",
+    highlight:
+      "Loved the constraint of one self-contained HTML file — no build step, no framework, just a typewriter loop.",
+    link: "https://nayafyt.com/projects/typewriter/",
   },
 ];
 
