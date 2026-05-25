@@ -30,12 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch pi-typewriter
-        run: |
-          mkdir -p public/projects/typewriter
-          curl -fsSL https://raw.githubusercontent.com/nayafyt/pi-typewriter/main/index.html \
-            -o public/projects/typewriter/index.html
-
       - name: Build
         run: npm run build
 
