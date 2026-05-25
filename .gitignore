@@ -15,6 +15,9 @@
 /.next/
 /out/
 
+# fetched at build time
+/public/projects/
+
 # production
 /build
 
