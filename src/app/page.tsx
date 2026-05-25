@@ -1,6 +1,4 @@
-"use client";
-
-import { useScrollAnimation } from "@/lib/useScrollAnimation";
+import ScrollAnimations from "@/components/ScrollAnimations";
 import CustomCursor from "@/components/CustomCursor";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -14,10 +12,9 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
 export default function Home() {
-  useScrollAnimation();
-
   return (
     <>
+      <ScrollAnimations />
       <CustomCursor />
 
       <Navbar />

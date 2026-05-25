@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
-import { RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { useState } from "react";
 
 interface GameSetupProps {
     onStartGame: (playerColor: "W" | "B", level: number) => void;

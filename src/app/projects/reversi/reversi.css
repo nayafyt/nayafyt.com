@@ -1,0 +1,452 @@
+.reversi-container {
+  width: 100%;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.5rem 1rem;
+}
+
+.reversi-page-content {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.reversi-header {
+  text-align: center;
+}
+
+.reversi-title {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.reversi-description {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.reversi-game-init {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reversi-game {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 500px;
+  width: 100%;
+}
+
+.game-info {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.info-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.player-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.player-label {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.player-color {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.player-score {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+  font-weight: bold;
+}
+
+.vs {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-section {
+  text-align: center;
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.status-text {
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.status-message {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.board-container {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+.reversi-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 0.25rem;
+  background: linear-gradient(135deg, #2d5a3d 0%, #1f3f2a 100%);
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  aspect-ratio: 1;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.reversi-cell {
+  aspect-ratio: 1;
+  background: #4a7c5a;
+  border: 1px solid #3d6a4b;
+  border-radius: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.reversi-cell:hover {
+  background: #5a8c6a;
+  transform: scale(1.02);
+}
+
+.reversi-cell.available {
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--color-accent), 0 0 12px rgba(30, 58, 95, 0.35);
+}
+
+.reversi-cell.available:hover {
+  box-shadow: inset 0 0 0 2.5px var(--color-accent), 0 0 16px rgba(30, 58, 95, 0.5), 0 0 8px rgba(30, 58, 95, 0.3);
+  background: #6a9c7a;
+  transform: scale(1.05);
+}
+
+.disc {
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: discPlace 0.3s ease-in-out;
+  transition: all 0.2s ease;
+}
+
+.disc.black {
+  background: #1a1a1a;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.disc.white {
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), 0 0 8px rgba(255, 255, 255, 0.15);
+}
+
+.reversi-cell.available:hover .disc {
+  transform: scale(1.1);
+}
+
+@keyframes discPlace {
+  0% {
+    transform: scale(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.game-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 0.5rem;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.game-over-content {
+  background: var(--color-bg-alt);
+  padding: 2rem;
+  border-radius: 1rem;
+  border: 2px solid var(--color-accent);
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.game-over-title {
+  font-size: 1.75rem;
+  font-weight: bold;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.game-over-score {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.new-game-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  align-self: center;
+}
+
+.new-game-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(30, 58, 95, 0.3);
+}
+
+.setup-overlay {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  z-index: 50;
+  background: transparent;
+}
+
+.setup-card {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  max-width: 350px;
+  width: 100%;
+}
+
+.info-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  padding: 1rem;
+}
+
+.info-modal-content {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  max-width: 500px;
+  width: 100%;
+  position: relative;
+}
+
+.info-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  transition: color 0.2s ease;
+}
+
+.info-modal-close:hover {
+  color: var(--color-primary);
+}
+
+.info-section-text {
+  text-align: left;
+}
+
+.info-section-text h2 {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.info-section-text p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.info-section-text strong {
+  color: var(--color-accent);
+}
+
+.help-button {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.help-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(30, 58, 95, 0.3);
+}
+
+.tech-stack-section {
+  text-align: center;
+}
+
+.tech-stack-section h2 {
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+}
+
+.tech-stack-list {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.tech-badge {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  background: var(--color-accent);
+  color: white;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .reversi-container {
+    padding: 0.25rem 0.5rem;
+  }
+
+  .reversi-game {
+    gap: 0.5rem;
+  }
+
+  .reversi-title {
+    font-size: 1.75rem;
+  }
+
+  .reversi-description {
+    font-size: 0.875rem;
+  }
+
+  .reversi-board {
+    gap: 2px;
+    padding: 6px;
+    border-radius: 0.5rem;
+  }
+
+  .reversi-cell {
+    border-radius: 2px;
+  }
+
+  .game-info {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .info-section {
+    gap: 0.5rem;
+  }
+
+  .player-score {
+    font-size: 1.1rem;
+  }
+
+  .board-container {
+    padding: 0.5rem;
+  }
+
+  .tech-stack-list {
+    flex-wrap: wrap;
+  }
+
+  .info-modal-content {
+    padding: 1rem;
+    margin: 0.5rem;
+  }
+}

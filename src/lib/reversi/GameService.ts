@@ -25,7 +25,7 @@ export class GameService {
         }
 
         this.board = new Board();
-        this.computer = new Player(validLevel + 1, this.computerLetter);
+        this.computer = new Player(validLevel + 1);
         this.skipPlayer = 0;
         this.skipComputer = 0;
         this.gameOver = false;

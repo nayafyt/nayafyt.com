@@ -1,42 +1,37 @@
 "use client";
 
-import React from "react";
+import { BLACK, WHITE, type Move } from "@/lib/reversi/types";
 
-interface ReversiBoard {
+interface ReversiBoardProps {
     board: number[][];
-    availableMoves: Array<{ row: number; col: number }>;
-    lastMove?: { row: number; col: number };
+    availableMoves: Move[];
+    lastMove?: Move;
     onCellClick: (row: number, col: number) => void;
     disabled: boolean;
 }
 
-const EMPTY = 0;
-const WHITE = 1;
-const BLACK = -1;
-
-export default function ReversiBoardComponent({
+export default function ReversiBoard({
     board,
     availableMoves,
     lastMove,
     onCellClick,
     disabled,
-}: ReversiBoard) {
+}: ReversiBoardProps) {
     const isAvailable = (r: number, c: number) =>
         availableMoves.some(({ row: mr, col: mc }) => mr === r && mc === c);
 
     const isLastMove = (r: number, c: number) =>
-        lastMove && lastMove.row === r && lastMove.col === c;
+        lastMove?.row === r && lastMove?.col === c;
 
     return (
         <div className="reversi-board">
             {board.map((row, r) =>
                 row.map((cell, c) => {
                     const available = isAvailable(r, c);
-                    const isLast = isLastMove(r, c);
                     const classNames = [
                         "reversi-cell",
                         available && !disabled ? "available" : "",
-                        isLast ? "last-move" : "",
+                        isLastMove(r, c) ? "last-move" : "",
                     ]
                         .filter(Boolean)
                         .join(" ");

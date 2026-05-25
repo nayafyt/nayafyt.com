@@ -8,7 +8,7 @@ interface MoveWithValue extends Move {
 export class Player {
     private maxDepth: number;
 
-    constructor(maxDepth: number, _playerLetter: number) {
+    constructor(maxDepth: number) {
         this.maxDepth = maxDepth;
     }
 

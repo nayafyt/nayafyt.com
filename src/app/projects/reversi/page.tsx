@@ -1,6 +1,7 @@
 import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
-import ReversiGame from "@/components/ReversiGame";
+import ReversiGame from "./components/ReversiGame";
+import "./reversi.css";
 
 export const metadata = {
     title: "Reversi — Online | Naya Fytali",

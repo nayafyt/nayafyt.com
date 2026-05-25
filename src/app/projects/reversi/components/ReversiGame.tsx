@@ -1,11 +1,29 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { RotateCcw } from "lucide-react";
-import ReversiBoardComponent from "./ReversiBoard";
+import ReversiBoard from "./ReversiBoard";
 import ReversiGameSetup from "./ReversiGameSetup";
 import { GameService } from "@/lib/reversi/GameService";
-import { GameState, GameConfig } from "@/lib/reversi/types";
+import type { GameState, GameConfig } from "@/lib/reversi/types";
+
+const TECH_STACK = ["React", "TypeScript", "Minimax Algorithm", "JavaScript Game Logic", "Tailwind CSS"];
+
+function HowToPlayModal({ onClose }: { onClose: () => void }) {
+    return (
+        <div className="info-modal" onClick={onClose}>
+            <div className="info-modal-content" onClick={(e) => e.stopPropagation()}>
+                <button className="info-modal-close" onClick={onClose}>×</button>
+                <div className="info-section-text">
+                    <h2>How to Play</h2>
+                    <p><strong>Objective:</strong> Capture your opponent&apos;s pieces by trapping them between your own discs.</p>
+                    <p><strong>Gameplay:</strong> Click to place your disc on the board. Valid moves are highlighted. The player with the most pieces when no more moves are available wins.</p>
+                    <p><strong>Difficulty:</strong> Choose from Easy, Medium, or Hard AI opponents using minimax search with heuristic board evaluation.</p>
+                </div>
+            </div>
+        </div>
+    );
+}
 
 export default function ReversiGame() {
     const [gameService, setGameService] = useState<GameService | null>(null);
@@ -24,9 +42,8 @@ export default function ReversiGame() {
         setTimeout(() => {
             const service = new GameService();
             const config: GameConfig = { playerColor, level };
-            const state = service.newGame(config);
             setGameService(service);
-            setGameState(state);
+            setGameState(service.newGame(config));
             setGameStarted(true);
             setIsLoading(false);
         }, 100);
@@ -37,8 +54,7 @@ export default function ReversiGame() {
 
         setIsLoading(true);
         setTimeout(() => {
-            const newState = gameService.playerMove(row, col);
-            setGameState(newState);
+            setGameState(gameService.playerMove(row, col));
             setIsLoading(false);
         }, 100);
     };
@@ -61,7 +77,7 @@ export default function ReversiGame() {
                     </div>
 
                     <div className="reversi-game-init">
-                        <ReversiBoardComponent
+                        <ReversiBoard
                             board={Array(8).fill(Array(8).fill(0))}
                             availableMoves={[]}
                             onCellClick={() => { }}
@@ -84,25 +100,13 @@ export default function ReversiGame() {
                     <div className="tech-stack-section">
                         <h2>Tech Stack</h2>
                         <div className="tech-stack-list">
-                            {["React", "TypeScript", "Minimax Algorithm", "JavaScript Game Logic", "Tailwind CSS"].map((tech) => (
+                            {TECH_STACK.map((tech) => (
                                 <span key={tech} className="tech-badge">{tech}</span>
                             ))}
                         </div>
                     </div>
 
-                    {showHowToPlay && (
-                        <div className="info-modal" onClick={() => setShowHowToPlay(false)}>
-                            <div className="info-modal-content" onClick={(e) => e.stopPropagation()}>
-                                <button className="info-modal-close" onClick={() => setShowHowToPlay(false)}>×</button>
-                                <div className="info-section-text">
-                                    <h2>How to Play</h2>
-                                    <p><strong>Objective:</strong> Capture your opponent's pieces by trapping them between your own discs.</p>
-                                    <p><strong>Gameplay:</strong> Click to place your disc on the board. Valid moves are highlighted. The player with the most pieces when no more moves are available wins.</p>
-                                    <p><strong>Difficulty:</strong> Choose from Easy, Medium, or Hard AI opponents using minimax search with heuristic board evaluation.</p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
+                    {showHowToPlay && <HowToPlayModal onClose={() => setShowHowToPlay(false)} />}
                 </div>
             </div>
         );
@@ -110,38 +114,31 @@ export default function ReversiGame() {
 
     const playerColor = gameState.playerColor === "B" ? "⚫ Black" : "⚪ White";
     const computerColor = gameState.playerColor === "B" ? "⚪ White" : "⚫ Black";
-    const currentPlayer = gameState.gameOver ? "Game Over" : "Your Turn";
+    const playerScore = gameState.playerColor === "B" ? gameState.blackCount : gameState.whiteCount;
+    const computerScore = gameState.playerColor === "B" ? gameState.whiteCount : gameState.blackCount;
+    const statusText = gameState.gameOver ? "Game Over" : "Your Turn";
 
     return (
         <div className="reversi-container" ref={containerRef}>
             <div className="reversi-game">
-                {/* Game Info */}
                 <div className="game-info">
                     <div className="info-section">
                         <div className="player-info">
                             <span className="player-label">You</span>
                             <span className="player-color">{playerColor}</span>
-                            <span className="player-score">
-                                {gameState.playerColor === "B"
-                                    ? gameState.blackCount
-                                    : gameState.whiteCount}
-                            </span>
+                            <span className="player-score">{playerScore}</span>
                         </div>
                         <div className="vs">vs</div>
                         <div className="player-info">
                             <span className="player-label">Computer</span>
                             <span className="player-color">{computerColor}</span>
-                            <span className="player-score">
-                                {gameState.playerColor === "B"
-                                    ? gameState.whiteCount
-                                    : gameState.blackCount}
-                            </span>
+                            <span className="player-score">{computerScore}</span>
                         </div>
                     </div>
 
                     <div className="status-section">
                         <div className="status">
-                            <p className="status-text">{currentPlayer}</p>
+                            <p className="status-text">{statusText}</p>
                             {gameState.message && (
                                 <p className="status-message">{gameState.message}</p>
                             )}
@@ -149,7 +146,6 @@ export default function ReversiGame() {
                     </div>
                 </div>
 
-                {/* Game Board */}
                 <div className="board-container">
                     <button
                         className="help-button"
@@ -158,7 +154,7 @@ export default function ReversiGame() {
                     >
                         ?
                     </button>
-                    <ReversiBoardComponent
+                    <ReversiBoard
                         board={gameState.board}
                         availableMoves={gameState.availableMoves}
                         lastMove={gameState.lastMove}
@@ -167,7 +163,6 @@ export default function ReversiGame() {
                     />
                 </div>
 
-                {/* Game Over Screen */}
                 {gameState.gameOver && (
                     <div className="game-over">
                         <div className="game-over-content">
@@ -179,16 +174,9 @@ export default function ReversiGame() {
                                         : "Computer Wins!"}
                             </h2>
                             <p className="game-over-score">
-                                You:{" "}
-                                {gameState.playerColor === "B"
-                                    ? gameState.blackCount
-                                    : gameState.whiteCount}{" "}
-                                | Computer:{" "}
-                                {gameState.playerColor === "B"
-                                    ? gameState.whiteCount
-                                    : gameState.blackCount}
+                                You: {playerScore} | Computer: {computerScore}
                             </p>
-                            <button onClick={handleNewGame} className="new-game-btn">
+                            <button onClick={handleNewGame} className="new-game-button">
                                 <RotateCcw size={18} />
                                 Play Again
                             </button>
@@ -196,25 +184,12 @@ export default function ReversiGame() {
                     </div>
                 )}
 
-                {/* New Game Button */}
                 <button onClick={handleNewGame} className="new-game-button">
                     <RotateCcw size={18} />
                     New Game
                 </button>
 
-                {showHowToPlay && (
-                    <div className="info-modal" onClick={() => setShowHowToPlay(false)}>
-                        <div className="info-modal-content" onClick={(e) => e.stopPropagation()}>
-                            <button className="info-modal-close" onClick={() => setShowHowToPlay(false)}>×</button>
-                            <div className="info-section-text">
-                                <h2>How to Play</h2>
-                                <p><strong>Objective:</strong> Capture your opponent's pieces by trapping them between your own discs.</p>
-                                <p><strong>Gameplay:</strong> Click to place your disc on the board. Valid moves are highlighted. The player with the most pieces when no more moves are available wins.</p>
-                                <p><strong>Difficulty:</strong> Choose from Easy, Medium, or Hard AI opponents using minimax search with heuristic board evaluation.</p>
-                            </div>
-                        </div>
-                    </div>
-                )}
+                {showHowToPlay && <HowToPlayModal onClose={() => setShowHowToPlay(false)} />}
             </div>
         </div>
     );
