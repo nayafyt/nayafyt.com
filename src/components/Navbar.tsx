@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Currently", href: "#currently" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Blog", href: "#blog" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

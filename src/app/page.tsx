@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
+import Writing from "@/components/Blog";
 import Currently from "@/components/Currently";
 import Education from "@/components/Education";
 import Volunteer from "@/components/Volunteer";
@@ -24,6 +25,7 @@ export default function Home() {
         <Currently />
         <Experience />
         <Projects />
+        <Writing />
         <Education />
         <Volunteer />
         <Contact />
