@@ -26,6 +26,7 @@
   /* Glass surfaces */
   --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-bg-strong: rgba(255, 255, 255, 0.7);
+  --menu-bg: rgba(255, 255, 255, 0.88);
   --glass-border: rgba(255, 255, 255, 0.6);
   --glass-shadow: 0 8px 32px rgba(17, 12, 46, 0.1);
 
@@ -54,6 +55,8 @@ html.dark {
 
   --glass-bg: rgba(20, 20, 34, 0.45);
   --glass-bg-strong: rgba(20, 20, 34, 0.65);
+  /* Menu surface derived from the dark palette (--color-bg-alt #0d0d16) */
+  --menu-bg: color-mix(in srgb, var(--color-bg-alt) 90%, transparent);
   --glass-border: rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 

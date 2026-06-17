@@ -70,7 +70,10 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden px-6 pb-4 flex flex-col gap-3">
+        <div
+          style={{ background: "var(--menu-bg)" }}
+          className="md:hidden glass-strong rounded-b-2xl border-t border-[var(--glass-border)] px-6 pt-2 pb-4 flex flex-col gap-3"
+        >
           {navLinks.map((link) => (
             <a
               key={link.href}
