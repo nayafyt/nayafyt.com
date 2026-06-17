@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Space_Grotesk, Playfair_Display } from "next/font/google";
+import { Archivo, Space_Grotesk, Playfair_Display, Quicksand } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -21,6 +21,12 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
+const quicksand = Quicksand({
+  subsets: ["latin"],
+  variable: "--font-logo",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Naya Fytali | Software Engineer",
   description:
@@ -39,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${spaceGrotesk.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${archivo.variable} ${spaceGrotesk.variable} ${playfair.variable} ${quicksand.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

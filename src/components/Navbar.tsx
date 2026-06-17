@@ -35,7 +35,8 @@ export default function Navbar() {
       <div className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
         <a
           href="#"
-          className="font-[family-name:var(--font-heading)] text-xl font-extrabold gradient-text transition-all duration-200"
+          aria-label="Home"
+          className="font-[family-name:var(--font-logo)] text-2xl font-bold tracking-tight text-[var(--color-heading)] transition-colors duration-200"
         >
           NF
         </a>
