@@ -27,8 +27,8 @@ export default function Contact() {
     <section id="contact" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="animate-on-scroll">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-primary)]">Let&apos;s Connect</h2>
-          <div className="mt-2 w-10 h-0.5 bg-[var(--color-accent)]" />
+          <h2 className="text-3xl sm:text-4xl font-bold gradient-text inline-block">Let&apos;s Connect</h2>
+          <div className="mt-3 w-16 h-1 rounded-full bg-[var(--color-heading)]" />
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 gap-12">
@@ -50,9 +50,9 @@ export default function Contact() {
                 href={link.href}
                 target={link.label !== "Email" ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="animate-on-scroll group flex items-center gap-4 p-4 rounded-xl border border-[var(--color-border)] hover:border-[var(--color-accent)] transition-all duration-300"
+                className="animate-on-scroll group glass-card flex items-center gap-4 p-4 rounded-xl"
               >
-                <div className="w-10 h-10 rounded-full bg-[var(--color-accent)]/10 flex items-center justify-center">
+                <div className="icon-chip w-10 h-10 rounded-full flex items-center justify-center">
                   <link.icon size={18} className="text-[var(--color-accent)]" />
                 </div>
                 <div>

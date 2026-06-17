@@ -74,7 +74,7 @@ export const projects = [
     link: "https://github.com/nayafyt/IMDB-Review-Classifier",
   },
   {
-    title: "Reversi — Online",
+    title: "Reversi - Online",
     tech: ["React", "Java", "Spring Boot"],
     description:
       "Play Reversi online against an intelligent computer opponent with adjustable difficulty levels.",

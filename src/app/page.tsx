@@ -1,5 +1,5 @@
 import ScrollAnimations from "@/components/ScrollAnimations";
-import CustomCursor from "@/components/CustomCursor";
+import GridBackground from "@/components/GridBackground";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -15,8 +15,8 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <>
+      <GridBackground />
       <ScrollAnimations />
-      <CustomCursor />
 
       <Navbar />
       <main>

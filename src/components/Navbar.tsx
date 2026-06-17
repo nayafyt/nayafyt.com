@@ -26,16 +26,16 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-4 left-4 right-4 z-50 rounded-2xl transition-all duration-300 ${
+      className={`fixed top-4 left-4 right-4 z-50 rounded-2xl transition-all duration-500 ${
         scrolled
-          ? "bg-[var(--color-bg-alt)]/90 shadow-lg backdrop-blur-md border border-[var(--color-border)]"
-          : "bg-transparent"
+          ? "glass-strong shadow-[var(--glass-shadow)]"
+          : "bg-transparent border border-transparent"
       }`}
     >
       <div className="mx-auto max-w-6xl flex items-center justify-between px-6 py-4">
         <a
           href="#"
-          className="font-[family-name:var(--font-heading)] text-lg font-bold text-[var(--color-primary)] drop-shadow-[0_0_8px_var(--color-accent)] transition-all duration-200"
+          className="font-[family-name:var(--font-heading)] text-xl font-extrabold gradient-text transition-all duration-200"
         >
           NF
         </a>

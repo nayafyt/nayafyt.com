@@ -5,8 +5,8 @@ export default function About() {
     <section id="about" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
         <div className="animate-on-scroll">
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-primary)]">About Me</h2>
-          <div className="mt-2 w-10 h-0.5 bg-[var(--color-accent)]" />
+          <h2 className="text-3xl sm:text-4xl font-bold gradient-text inline-block">About Me</h2>
+          <div className="mt-3 w-16 h-1 rounded-full bg-[var(--color-heading)]" />
         </div>
 
         <div className="mt-12 grid md:grid-cols-2 gap-12">
@@ -32,7 +32,7 @@ export default function About() {
                 {languages.map((lang) => (
                   <span
                     key={lang.name}
-                    className="px-3 py-1 rounded-full text-sm bg-[var(--color-bg-alt)] border border-[var(--color-border)] text-[var(--color-text-muted)]"
+                    className="glass px-3 py-1 rounded-full text-sm text-[var(--color-text-muted)]"
                   >
                     {lang.name} &middot; {lang.level}
                   </span>
@@ -50,7 +50,7 @@ export default function About() {
                 {skills.languages.map((skill) => (
                   <span
                     key={skill}
-                    className="animate-on-scroll px-4 py-2 rounded-lg bg-[var(--color-accent)]/15 text-[var(--color-accent)] text-sm font-medium"
+                    className="animate-on-scroll pill-gradient px-4 py-2 rounded-lg text-sm font-medium"
                   >
                     {skill}
                   </span>
@@ -66,7 +66,7 @@ export default function About() {
                 {skills.frameworks.map((skill) => (
                   <span
                     key={skill}
-                    className="animate-on-scroll px-4 py-2 rounded-lg border border-[var(--color-accent)] text-[var(--color-accent)] text-sm font-medium"
+                    className="animate-on-scroll pill-outline px-4 py-2 rounded-lg text-[var(--color-accent)] text-sm font-medium"
                   >
                     {skill}
                   </span>
@@ -82,7 +82,7 @@ export default function About() {
                 {skills.tools.map((skill) => (
                   <span
                     key={skill}
-                    className="animate-on-scroll px-4 py-2 rounded-lg bg-[var(--color-bg-alt)] border border-[var(--color-border)] text-[var(--color-text-muted)] text-sm font-medium"
+                    className="animate-on-scroll glass px-4 py-2 rounded-lg text-[var(--color-text-muted)] text-sm font-medium"
                   >
                     {skill}
                   </span>
