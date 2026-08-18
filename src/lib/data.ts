@@ -24,6 +24,7 @@ export const experience = [
       "Contribute to feature planning and translate business requirements into technical specifications",
       "Diagnose and resolve performance bottlenecks, improving system reliability and usability",
       "Collaborate cross-functionally with developers and testers to deliver on project milestones",
+      "Supported the adoption and optimization of AI-assisted software development workflows, adapting AI coding tools and agent configurations to project-specific requirements.",
     ],
   },
   {
